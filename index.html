@@ -60,19 +60,30 @@
     </style>
     <script>
       (function () {
-        fetch("site/index.html", { method: "HEAD" })
+        var target = "site/index.html";
+        var suffix =
+          (window.location.search || "") + (window.location.hash || "");
+
+        function showMissingBuild() {
+          document.getElementById("status").textContent =
+            "Ainda não há build em site/. Siga os passos abaixo.";
+        }
+
+        // GitHub Pages: publica a branch main na raiz; o app fica em site/
+        if (/\.github\.io$/i.test(window.location.hostname)) {
+          window.location.replace(target + suffix);
+          return;
+        }
+
+        fetch(target, { method: "HEAD" })
           .then(function (response) {
             if (response.ok) {
-              window.location.replace("site/index.html");
+              window.location.replace(target + suffix);
             } else {
-              document.getElementById("status").textContent =
-                "Ainda não há build em site/. Siga os passos abaixo.";
+              showMissingBuild();
             }
           })
-          .catch(function () {
-            document.getElementById("status").textContent =
-              "Ainda não há build em site/. Siga os passos abaixo.";
-          });
+          .catch(showMissingBuild);
       })();
     </script>
   </head>

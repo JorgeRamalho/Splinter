@@ -33,3 +33,9 @@ Abra http://localhost:5173
 ## Observação
 
 O `frontend/index.html` continua sendo o modelo do Vite. **Não** use o Live Server diretamente nele sem build — use a raiz + `site/` ou o `npm run dev:frontend`.
+
+## GitHub Pages (`jorgeramalho.github.io/Splinter/`)
+
+No **GitHub Pages** (branch `main`, raiz do repositório), o `index.html` da raiz redireciona para `site/index.html`. A pasta `site/` é versionada após `npm run build:site` — faça commit do build quando publicar alterações do front-end.
+
+Opcional (recomendado a longo prazo): workflow `.github/workflows/deploy-pages.yml` publica o app diretamente em `https://usuario.github.io/Splinter/` (sem `/site/` na URL). Ative em **Settings → Pages → Source: GitHub Actions** e use `npm run build:pages` no CI.
