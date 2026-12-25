@@ -1,5 +1,5 @@
 import type { Track } from "../types.js";
-import { choice, diagnostic, lesson, textExercise } from "./helpers.js";
+import { choice, diagnostic, lesson } from "./helpers.js";
 
 export const graduacao: Track = {
   id: "graduacao",
@@ -68,7 +68,7 @@ export const graduacao: Track = {
     choice("grad-e5", "grad-l3", "grad-escrita", "A frase de tópico de um parágrafo apresenta:", ["a bibliografia completa", "a ideia central", "o nome do professor", "uma citação obrigatória"], "b", "O parágrafo se organiza em torno de uma ideia.", "Parágrafo sem ideia central."),
     choice("grad-e6", "grad-l3", "grad-escrita", "Depois de citar um autor, o estudante deve:", ["encerrar o texto", "explicar o papel da citação no argumento", "apagar a referência", "trocar de tema"], "b", "Citação sem comentário não constrói argumento.", "Usa citação como substituto de raciocínio."),
     choice("grad-e7", "grad-l4", "grad-tempo", "Um bloco de estudo eficaz tem:", ["várias tarefas ao mesmo tempo", "um objetivo único", "nenhum prazo", "apenas redes sociais"], "b", "Foco único reduz troca de contexto.", "Estuda sem objetivo de bloco."),
-    textExercise("grad-e8", "grad-l4", "grad-tempo", "Complete: um bloco comum de estudo focado dura cerca de ___ minutos.", "50", ["50", "50 minutos", "cinquenta"], "Blocos de cerca de 50 minutos são uma referência prática.", "Não transforma tempo em bloco com objetivo."),
+    choice("grad-e8", "grad-l4", "grad-tempo", "Um bloco comum de estudo focado dura cerca de quantos minutos?", ["30", "50", "90", "120"], "b", "Blocos de cerca de 50 minutos são uma referência prática.", "Não transforma tempo em bloco com objetivo."),
     choice("grad-e9", "grad-l5", "grad-pesquisa", "Uma boa pergunta de pesquisa é:", ["ampla e vaga", "delimitada e investigável", "impossível de responder", "apenas um título bonito"], "b", "A pergunta precisa caber em um percurso real.", "Tema amplo demais para investigar."),
     choice("grad-e10", "grad-l5", "grad-pesquisa", "Paráfrase exige:", ["copiar sem aspas e sem referência", "reescrever com as próprias palavras e indicar a fonte", "inventar a fonte", "omitir o autor"], "b", "Paráfrase muda a forma e preserva a autoria da ideia.", "Não distingue paráfrase de cópia."),
   ],

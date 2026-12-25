@@ -1,16 +1,13 @@
 import { getTrack } from "../curriculum/index.js";
 import type { Exercise, StudentRecord } from "../types.js";
-import { answersMatch, nowIso, uid } from "./text.js";
+import { nowIso, uid } from "./text.js";
 
 export function findExercise(record: StudentRecord, exerciseId: string): Exercise | undefined {
   return getTrack(record.profile.goal).exercises.find((item) => item.id === exerciseId);
 }
 
 export function gradeExercise(record: StudentRecord, exercise: Exercise, answer: string) {
-  const correct =
-    exercise.type === "choice"
-      ? answer.trim().toLowerCase() === exercise.answer
-      : answersMatch(answer, exercise.answer, exercise.accepted);
+  const correct = answer.trim().toLowerCase() === exercise.answer;
 
   record.attempts.push({
     id: uid("att"),

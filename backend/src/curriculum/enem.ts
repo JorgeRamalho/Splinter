@@ -1,5 +1,5 @@
 import type { Track } from "../types.js";
-import { choice, diagnostic, lesson, textExercise } from "./helpers.js";
+import { choice, diagnostic, lesson } from "./helpers.js";
 
 export const enem: Track = {
   id: "enem",
@@ -64,7 +64,7 @@ export const enem: Track = {
     choice("enem-e1", "enem-l1", "enem-comando", "Se o comando pede a causa, a alternativa correta deve:", ["descrever qualquer detalhe do texto", "apresentar o motivo do fenômeno", "repetir o título", "trazer um dado irrelevante"], "b", "A resposta precisa atender ao verbo do comando.", "Responde ao tema, não ao comando."),
     choice("enem-e2", "enem-l1", "enem-comando", "Uma alternativa pode estar factualmente correta e ainda assim errada porque:", ["é curta demais", "não responde ao que foi pedido", "usa ponto final", "aparece por último"], "b", "No ENEM, pertinência ao comando é decisiva.", "Não confronta a alternativa com o comando."),
     choice("enem-e3", "enem-l2", "enem-mat", "25% de 80 é:", ["15", "20", "25", "40"], "b", "0,25 × 80 = 20.", "Erra a conversão de porcentagem."),
-    textExercise("enem-e4", "enem-l2", "enem-mat", "Um produto de 100 reais com 10% de desconto custa quanto?", "90", ["90", "r$90", "r$ 90"], "10% de 100 é 10; 100 - 10 = 90.", "Calcula o desconto e esquece de subtrair do preço."),
+    choice("enem-e4", "enem-l2", "enem-mat", "Um produto de 100 reais com 10% de desconto custa quanto?", ["80", "90", "99", "110"], "b", "10% de 100 é 10; 100 - 10 = 90.", "Calcula o desconto e esquece de subtrair do preço."),
     choice("enem-e5", "enem-l3", "enem-natureza", "Em uma questão com gráfico, o primeiro passo é:", ["marcar a alternativa mais longa", "ler eixos, unidades e o que o gráfico mostra", "ignorar a legenda", "escolher a média"], "b", "O gráfico é a evidência da questão.", "Interpreta o gráfico sem ler eixos."),
     choice("enem-e6", "enem-l3", "enem-natureza", "Uma conclusão científica deve:", ["ir além de qualquer dado", "ser sustentada pela evidência apresentada", "ignorar o experimento", "depender só da opinião"], "b", "A evidência limita o alcance da conclusão.", "Generaliza além da evidência."),
     choice("enem-e7", "enem-l4", "enem-humanas", "Ao ler uma fonte histórica, é essencial perguntar:", ["qual a fonte mais bonita", "quem produziu, quando e em qual contexto", "quantas palavras tem", "se o texto rima"], "b", "Toda fonte é situada.", "Lê a fonte fora do contexto."),

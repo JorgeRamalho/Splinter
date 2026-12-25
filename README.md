@@ -42,6 +42,17 @@ npm run dev:frontend
 - Interface: http://localhost:5173
 - API: http://localhost:4000/api/health
 
+### Abrir com Live Server (VS Code)
+
+O `index.html` na **raiz do projeto** é o arquivo de acesso. Antes do primeiro uso:
+
+```bash
+npm run build:site
+npm run dev:backend
+```
+
+Depois: botão direito em `index.html` (raiz) → **Open with Live Server**. O site compilado fica em `site/index.html`. Detalhes em [docs/frontend/03-acesso-live-server.md](docs/frontend/03-acesso-live-server.md).
+
 ## Testes de autenticidade
 
 Com os dois servidores no ar:

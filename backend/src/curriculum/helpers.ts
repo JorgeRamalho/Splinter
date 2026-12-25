@@ -26,29 +26,6 @@ export function choice(
   };
 }
 
-export function textExercise(
-  id: string,
-  lessonId: string,
-  competencyId: string,
-  prompt: string,
-  answer: string,
-  accepted: string[],
-  explanation: string,
-  difficultyHint: string
-): Exercise {
-  return {
-    id,
-    lessonId,
-    competencyId,
-    prompt,
-    type: "text",
-    answer,
-    accepted,
-    explanation,
-    difficultyHint,
-  };
-}
-
 export function diagnostic(
   id: string,
   competencyId: string,

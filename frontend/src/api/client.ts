@@ -1,5 +1,11 @@
+const API_ROOT = (import.meta.env.VITE_API_ROOT ?? "").replace(/\/$/, "");
+
+function apiUrl(path: string): string {
+  return `${API_ROOT}${path}`;
+}
+
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(path, {
+  const response = await fetch(apiUrl(path), {
     headers: { "Content-Type": "application/json", ...(options?.headers ?? {}) },
     ...options,
   });

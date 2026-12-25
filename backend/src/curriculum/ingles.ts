@@ -1,5 +1,5 @@
 import type { Track } from "../types.js";
-import { choice, diagnostic, lesson, textExercise } from "./helpers.js";
+import { choice, diagnostic, lesson } from "./helpers.js";
 
 export const ingles: Track = {
   id: "ingles",
@@ -62,7 +62,7 @@ export const ingles: Track = {
   ],
   exercises: [
     choice("ing-e1", "ing-l1", "ing-vocab", "A frase mais natural para 'Eu preciso de mais tempo' é:", ["I need more time.", "I more time need.", "I needing time more.", "Need I time more."], "a", "A ordem básica é sujeito + verbo + complemento.", "Traduz palavra por palavra sem ordem do inglês."),
-    textExercise("ing-e2", "ing-l1", "ing-vocab", "Traduza para inglês: estudar", "study", ["study", "to study"], "Estudar = study.", "Vocabulário essencial ainda instável."),
+    choice("ing-e2", "ing-l1", "ing-vocab", "Como se diz “estudar” em inglês?", ["house", "study", "school", "read"], "b", "Estudar = study.", "Vocabulário essencial ainda instável."),
     choice("ing-e3", "ing-l2", "ing-presente", "Complete: She ___ English every day.", ["study", "studies", "studying", "studied"], "b", "Terceira pessoa do singular no presente recebe -s/-ies.", "Esquece o -s da terceira pessoa."),
     choice("ing-e4", "ing-l2", "ing-presente", "A negativa correta é:", ["He don't work.", "He doesn't work.", "He not work.", "He doesn't works."], "b", "Com he/she/it, use doesn't + verbo na forma base.", "Mistura auxiliar e forma do verbo."),
     choice("ing-e5", "ing-l3", "ing-passado", "O passado de go é:", ["goed", "went", "gone", "goes"], "b", "Go é irregular: went.", "Regulariza verbo irregular."),
@@ -70,7 +70,7 @@ export const ingles: Track = {
     choice("ing-e7", "ing-l4", "ing-leitura", "A ideia principal de um texto é:", ["o detalhe mais raro", "o assunto central", "a palavra mais longa", "a última vírgula"], "b", "Ideia principal é o núcleo do texto.", "Confunde detalhe com ideia principal."),
     choice("ing-e8", "ing-l4", "ing-leitura", "Because geralmente introduz:", ["uma oposição", "uma causa", "uma lista", "um cumprimento"], "b", "Because apresenta causa.", "Não usa conectores como pista de leitura."),
     choice("ing-e9", "ing-l5", "ing-uso", "Para pedir que alguém repita, diga:", ["Could you repeat that?", "You repeat now.", "Repeat you that?", "That repeat could?"], "a", "Could you ...? é um pedido educado.", "Monta pedido sem estrutura interrogativa."),
-    textExercise("ing-e10", "ing-l5", "ing-uso", "Responda em inglês: Yes, I ___. (can)", "can", ["can", "yes i can", "yes, i can"], "A resposta curta natural é Yes, I can.", "Não usa resposta curta com auxiliar."),
+    choice("ing-e10", "ing-l5", "ing-uso", "Complete em inglês: Yes, I ___. (can)", ["do", "can", "am", "is"], "b", "A resposta curta natural é Yes, I can.", "Não usa resposta curta com auxiliar."),
   ],
   diagnostic: [
     diagnostic("ing-d1", "ing-vocab", "Como se diz 'livro' em inglês?", ["house", "book", "table", "school"], "b", "Book = livro."),

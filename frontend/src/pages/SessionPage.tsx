@@ -94,26 +94,19 @@ export function SessionPage() {
         <form className="card stack" onSubmit={submit}>
           <h2>Atividade</h2>
           <p>{session.currentExercise.prompt}</p>
-          {session.currentExercise.type === "choice" ? (
-            <div className="choice-grid">
-              {session.currentExercise.options.map((option) => (
-                <label className={`choice ${answer === option.id ? "active" : ""}`} key={option.id}>
-                  <input
-                    type="radio"
-                    name="exercise"
-                    checked={answer === option.id}
-                    onChange={() => setAnswer(option.id)}
-                  />
-                  {option.label}
-                </label>
-              ))}
-            </div>
-          ) : (
-            <label>
-              Sua resposta
-              <input value={answer} onChange={(event) => setAnswer(event.target.value)} />
-            </label>
-          )}
+          <div className="choice-grid">
+            {session.currentExercise.options.map((option) => (
+              <label className={`choice ${answer === option.id ? "active" : ""}`} key={option.id}>
+                <input
+                  type="radio"
+                  name="exercise"
+                  checked={answer === option.id}
+                  onChange={() => setAnswer(option.id)}
+                />
+                {option.label}
+              </label>
+            ))}
+          </div>
           <button className="btn btn-forest" type="submit" disabled={!answer.trim()}>
             Enviar para correção
           </button>

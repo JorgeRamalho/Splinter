@@ -22,10 +22,9 @@ export interface Exercise {
   lessonId: string;
   competencyId: string;
   prompt: string;
-  type: "choice" | "text";
-  options?: { id: string; label: string }[];
+  type: "choice";
+  options: { id: string; label: string }[];
   answer: string;
-  accepted?: string[];
   explanation: string;
   difficultyHint: string;
 }

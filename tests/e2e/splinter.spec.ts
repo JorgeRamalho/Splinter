@@ -116,7 +116,7 @@ test.describe("Splinter — autenticidade da jornada", () => {
     const exercise = payload.currentExercise;
     expect(exercise).toBeTruthy();
 
-    const wrong = exercise.type === "choice" ? "d" : "resposta-incorreta";
+    const wrong = "d";
     const graded = await request.post(
       `http://localhost:4000/api/students/${student.id}/exercises/${exercise.id}/submit`,
       { data: { answer: wrong } }

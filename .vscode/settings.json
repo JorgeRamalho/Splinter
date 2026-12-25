@@ -1,0 +1,9 @@
+{
+  "liveServer.settings.root": "/",
+  "liveServer.settings.ignoreFiles": [
+    "**/node_modules/**",
+    "**/backend/data/**",
+    "**/test-results/**",
+    "**/playwright-report/**"
+  ]
+}

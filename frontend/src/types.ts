@@ -62,14 +62,14 @@ export interface SessionPayload {
   exercises: {
     id: string;
     prompt: string;
-    type: "choice" | "text";
+    type: "choice";
     options: { id: string; label: string }[];
     completed: boolean;
   }[];
   currentExercise: {
     id: string;
     prompt: string;
-    type: "choice" | "text";
+    type: "choice";
     options: { id: string; label: string }[];
     completed: boolean;
   } | null;

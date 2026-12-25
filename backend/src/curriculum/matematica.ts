@@ -1,5 +1,5 @@
 import type { Track } from "../types.js";
-import { choice, diagnostic, lesson, textExercise } from "./helpers.js";
+import { choice, diagnostic, lesson } from "./helpers.js";
 
 export const matematica: Track = {
   id: "matematica",
@@ -62,13 +62,13 @@ export const matematica: Track = {
   ],
   exercises: [
     choice("mat-e1", "mat-l1", "mat-numeros", "Quanto é 15% de 200?", ["15", "20", "30", "45"], "c", "15% = 0,15. 0,15 × 200 = 30.", "Confunde porcentagem com o próprio número 15."),
-    textExercise("mat-e2", "mat-l1", "mat-numeros", "Escreva 1/4 em porcentagem.", "25%", ["25", "25%", "0,25"], "1/4 = 0,25 = 25%.", "Não converte fração em porcentagem."),
+    choice("mat-e2", "mat-l1", "mat-numeros", "Quanto é 1/4 em porcentagem?", ["10%", "25%", "50%", "75%"], "b", "1/4 = 0,25 = 25%.", "Não converte fração em porcentagem."),
     choice("mat-e3", "mat-l2", "mat-algebra", "Qual é a solução de 2x + 6 = 14?", ["2", "4", "6", "8"], "b", "2x = 8, então x = 4.", "Não isola a incógnita preservando a igualdade."),
-    textExercise("mat-e4", "mat-l2", "mat-algebra", "Resolva: x - 9 = 4", "13", ["13", "x=13", "x = 13"], "Some 9 aos dois lados: x = 13.", "Inverte o sinal ao isolar x."),
+    choice("mat-e4", "mat-l2", "mat-algebra", "Qual é a solução de x - 9 = 4?", ["9", "13", "4", "-5"], "b", "Some 9 aos dois lados: x = 13.", "Inverte o sinal ao isolar x."),
     choice("mat-e5", "mat-l3", "mat-funcoes", "Em f(x) = 3x + 2, o valor de f(4) é:", ["5", "12", "14", "9"], "c", "3×4 + 2 = 14.", "Soma os coeficientes em vez de substituir x."),
     choice("mat-e6", "mat-l3", "mat-funcoes", "Em P(h) = 5h + 20, o 20 representa:", ["a taxa por hora", "o valor inicial", "o total de horas", "o desconto"], "b", "Quando h = 0, P = 20. Esse é o valor inicial.", "Confunde coeficiente angular com valor inicial."),
     choice("mat-e7", "mat-l4", "mat-geometria", "A área de um retângulo 7 por 3 é:", ["10", "20", "21", "24"], "c", "Área = 7 × 3 = 21.", "Calcula perímetro quando a pergunta pede área."),
-    textExercise("mat-e8", "mat-l4", "mat-geometria", "Qual o perímetro de um quadrado de lado 5?", "20", ["20", "20m"], "Perímetro do quadrado = 4 × lado = 20.", "Usa a fórmula da área para perímetro."),
+    choice("mat-e8", "mat-l4", "mat-geometria", "Qual o perímetro de um quadrado de lado 5?", ["15", "20", "25", "10"], "b", "Perímetro do quadrado = 4 × lado = 20.", "Usa a fórmula da área para perímetro."),
     choice("mat-e9", "mat-l5", "mat-dados", "A média de 4, 6 e 8 é:", ["6", "8", "18", "4"], "a", "(4+6+8)/3 = 6.", "Soma os valores e esquece de dividir."),
     choice("mat-e10", "mat-l5", "mat-dados", "Antes de interpretar um gráfico, o primeiro cuidado é:", ["escolher a cor", "ler título, eixos e unidades", "calcular a moda", "ignorar a legenda"], "b", "Sem título, eixos e unidades, qualquer leitura fica frágil.", "Interpreta o gráfico sem ler eixos e unidades."),
   ],
