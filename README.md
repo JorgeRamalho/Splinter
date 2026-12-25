@@ -44,14 +44,14 @@ npm run dev:frontend
 
 ### Abrir com Live Server (VS Code)
 
-O `index.html` na **raiz do projeto** é o arquivo de acesso. Antes do primeiro uso:
+Antes do primeiro uso com Live Server:
 
 ```bash
 npm run build:site
 npm run dev:backend
 ```
 
-Depois: botão direito em `index.html` (raiz) → **Open with Live Server**. O site compilado fica em `site/index.html`. Detalhes em [docs/frontend/03-acesso-live-server.md](docs/frontend/03-acesso-live-server.md).
+Depois: botão direito em **`index.html` na raiz** → **Open with Live Server**. Para publicar no GitHub Pages: `npm run build:pages` e commit dos arquivos estáticos na raiz. Detalhes em [docs/frontend/03-acesso-live-server.md](docs/frontend/03-acesso-live-server.md).
 
 ## Testes de autenticidade
 

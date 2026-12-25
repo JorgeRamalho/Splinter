@@ -29,17 +29,20 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci --prefix frontend
 
-      - name: Build static site
-        run: npm run build --prefix frontend
+      - name: Build and sync static site to repo root
+        run: node scripts/publish-static.mjs
         env:
           VITE_BASE: /Splinter/
 
-      - name: SPA fallback for client-side routes
-        run: cp site/index.html site/404.html
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _pages
+          cp index.html 404.html favicon.svg .nojekyll _pages/
+          cp -r assets _pages/
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _pages
 
   deploy:
     needs: build

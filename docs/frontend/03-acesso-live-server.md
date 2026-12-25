@@ -10,7 +10,8 @@ Ao abrir a pasta **Projeto-Splinter** no Live Server, o servidor procura `index.
 
 | Arquivo / pasta | Função |
 | --- | --- |
-| `index.html` (raiz) | Entrada para o Live Server; redireciona para `site/index.html` quando o build existe |
+| `index.html` (raiz) | Cópia do build (`npm run build:site`); use com Live Server na raiz do repo |
+| `live-server.html` | Instruções se o build ainda não foi gerado |
 | `site/` | Build estático gerado por `npm run build:site` (contém o `index.html` do site) |
 | `.vscode/settings.json` | Live Server usa a raiz do repositório |
 | `.env.production` | API em `http://localhost:4000` quando o site é servido pelo Live Server |
@@ -36,6 +37,6 @@ O `frontend/index.html` continua sendo o modelo do Vite. **Não** use o Live Ser
 
 ## GitHub Pages (`jorgeramalho.github.io/Splinter/`)
 
-No **GitHub Pages** (branch `main`, raiz do repositório), o `index.html` da raiz redireciona para `site/index.html`. A pasta `site/` é versionada após `npm run build:site` — faça commit do build quando publicar alterações do front-end.
-
-Opcional (recomendado a longo prazo): workflow `.github/workflows/deploy-pages.yml` publica o app diretamente em `https://usuario.github.io/Splinter/` (sem `/site/` na URL). Ative em **Settings → Pages → Source: GitHub Actions** e use `npm run build:pages` no CI.
+1. Gere o build para Pages: `npm run build:pages` (base `/Splinter/`).
+2. Faça commit de `index.html`, `404.html`, `favicon.svg`, `.nojekyll` e `assets/` na raiz (e `site/` espelhado).
+3. Opcional: workflow **Deploy GitHub Pages** (Settings → Pages → Source: **GitHub Actions**).

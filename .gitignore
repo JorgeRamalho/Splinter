@@ -1,6 +1,7 @@
 node_modules/
 dist/
 build/
+_pages/
 .env
 .env.local
 *.log

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Splinter — Acesso à aplicação</title>
+    <link rel="icon" href="frontend/public/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --ink: #10211c;
+        --forest: #1b4332;
+        --gold: #c9a227;
+        --paper: #f6f1e7;
+        --muted: #5c6b64;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: linear-gradient(160deg, #10211c, #1b4332);
+        color: var(--paper);
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+      }
+      main {
+        max-width: 520px;
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 18px;
+        padding: 2rem;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+      }
+      h1 { font-size: 1.75rem; margin: 0 0 0.5rem; }
+      p { line-height: 1.6; color: var(--muted); }
+      .btn {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.85rem 1.25rem;
+        background: var(--forest);
+        color: #fff;
+        text-decoration: none;
+        border-radius: 999px;
+        font-weight: 700;
+      }
+      .btn-gold { background: var(--gold); color: var(--ink); }
+      code {
+        background: #efe6d6;
+        padding: 0.15rem 0.4rem;
+        border-radius: 6px;
+        font-size: 0.9em;
+      }
+      ol { padding-left: 1.2rem; }
+      li { margin: 0.5rem 0; }
+      #status { font-weight: 600; color: var(--forest); }
+    </style>
+    <script>
+      (function () {
+        var target = "index.html";
+        fetch(target, { method: "HEAD" })
+          .then(function (response) {
+            if (response.ok) {
+              window.location.replace(target);
+            } else {
+              document.getElementById("status").textContent =
+                "Ainda não há build. Rode npm run build:site e abra index.html na raiz.";
+            }
+          })
+          .catch(function () {
+            document.getElementById("status").textContent =
+              "Ainda não há build. Rode npm run build:site e abra index.html na raiz.";
+          });
+      })();
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>Splinter</h1>
+      <p id="status">Verificando a aplicação...</p>
+      <p>
+        Após <code>npm run build:site</code>, o <code>index.html</code> na raiz vira o site
+        compilado. Este arquivo é só ajuda para o Live Server.
+      </p>
+      <ol>
+        <li><code>npm run build:site</code></li>
+        <li><code>npm run dev:backend</code> (API em outro terminal)</li>
+        <li>Abra <strong>index.html</strong> na raiz com Live Server</li>
+      </ol>
+      <a class="btn" href="index.html">Abrir index.html</a>
+      <a class="btn btn-gold" href="frontend/index.html" style="margin-left: 0.5rem"
+        >Ver fonte (frontend)</a
+      >
+    </main>
+  </body>
+</html>
