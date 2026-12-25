@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+*.log
+.DS_Store
+backend/data/store.json
+playwright-report/
+test-results/
+splinter-*.png
+.playwright-mcp/
+coverage/
+.vite/
