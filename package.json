@@ -10,6 +10,7 @@
     "dev": "npm run dev:backend & npm run dev:frontend",
     "build:site": "node scripts/publish-static.mjs",
     "build:pages": "node scripts/build-pages.mjs",
+    "build:render": "node scripts/build-render.mjs",
     "preview:site": "npm run preview --prefix frontend",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui"

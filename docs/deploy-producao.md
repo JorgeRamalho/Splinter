@@ -1,70 +1,67 @@
-# Splinter em produção
+# Splinter em produção (opção A)
 
-Há duas formas de usar o app online:
+O projeto usa **app completo no Render**: interface + API no **mesmo domínio** (`VITE_BASE=/`, sem CORS).
 
-| Cenário | Front | API | Quando usar |
-| --- | --- | --- | --- |
-| **A. App completo no Render** | Mesmo domínio | Mesmo domínio | Um único link, sem CORS, recomendado |
-| **B. GitHub Pages + API** | `jorgeramalho.github.io/Splinter/` | Serviço separado (Render) | Manter o site no GitHub Pages |
+O **GitHub Pages** (`jorgeramalho.github.io/Splinter/`) só **redireciona** para o Render, para quem abrir o link antigo do repositório.
 
 ---
 
-## A. App completo no Render (recomendado)
+## 1. Deploy no Render (URL oficial)
 
-1. Acesse [Render Dashboard](https://dashboard.render.com/) → **New** → **Blueprint**.
-2. Conecte o repositório **JorgeRamalho/Splinter** (branch `main`).
-3. O arquivo `render.yaml` na raiz cria o serviço **splinter**:
-   - Build do backend (`tsc`) + front (`VITE_BASE=/`, API na mesma origem).
-   - Health check em `/api/health`.
-4. Após o deploy, abra a URL exibida (ex.: `https://splinter-xxxx.onrender.com`).
+1. Acesse [Render → New Blueprint](https://dashboard.render.com/blueprint/new).
+2. Conecte **JorgeRamalho/Splinter**, branch `main`.
+3. Confirme o serviço **splinter** do `render.yaml` e clique em **Apply**.
+4. Aguarde o build terminar e anote a URL (ex.: `https://splinter.onrender.com`).
 
-**Plano free:** o serviço “dorme” após inatividade; a primeira requisição pode levar ~1 minuto. Dados em `backend/data` são **efêmeros** no free (reiniciam em novo deploy). Para disco persistente, use plano pago e `DATA_DIR` + volume no `render.yaml`.
-
-### Variáveis no Render
-
-| Variável | Valor típico |
-| --- | --- |
-| `CORS_ORIGINS` | `https://jorgeramalho.github.io` (para o GitHub Pages falar com a API, se usar cenário B) |
-| `SITE_DIR` | Deixe o padrão do blueprint |
-| `DATA_DIR` | Opcional; pasta gravável para `store.json` |
-
----
-
-## B. GitHub Pages + API no Render
-
-1. Faça o deploy da API (somente backend) ou use o mesmo serviço Render do cenário A.
-2. Copie a URL pública da API (sem barra final), ex.: `https://splinter.onrender.com`.
-3. No GitHub: repositório **Splinter** → **Settings** → **Secrets and variables** → **Actions** → **Variables** → **New repository variable**:
-   - Nome: `SPLINTER_API_URL`
-   - Valor: `https://splinter.onrender.com`
-4. Rode o workflow **Deploy GitHub Pages** (push na `main` ou execução manual).
-
-Localmente, antes do commit do build:
+Teste:
 
 ```bash
-$env:VITE_API_ROOT="https://splinter.onrender.com"
-npm run build:pages
+curl https://SUA-URL.onrender.com/api/health
 ```
 
-No Render, defina `CORS_ORIGINS` = `https://jorgeramalho.github.io`.
+Abra no navegador a mesma URL — deve carregar a landing do Splinter.
+
+**Plano free:** após inatividade o serviço “dorme”; a primeira visita pode levar ~1 minuto. Os dados em `store.json` podem ser perdidos em um novo deploy (sem disco persistente).
+
+### Build local igual ao Render
+
+```bash
+npm run build:render
+npm start --prefix backend
+```
+
+App em http://localhost:4000 (API + front).
 
 ---
 
-## Desenvolvimento local (inalterado)
+## 2. Redirecionamento no GitHub Pages (opcional)
+
+Depois que o Render estiver no ar:
+
+1. GitHub → **Splinter** → **Settings** → **Secrets and variables** → **Actions** → **Variables**.
+2. Crie **`SPLINTER_APP_URL`** = URL do Render (sem `/` no final).
+3. Rode **Actions → Deploy GitHub Pages** (ou dê push na `main`).
+
+Quem acessar `https://jorgeramalho.github.io/Splinter/` será enviado ao app no Render.
+
+Enquanto `SPLINTER_APP_URL` não existir, o Pages mostra uma página curta com estes passos.
+
+---
+
+## Desenvolvimento local
 
 ```bash
 npm run dev:backend
 npm run dev:frontend
 ```
 
-`frontend/.env.production` continua com `VITE_API_ROOT=http://localhost:4000` para Live Server / `build:site`.
+- Interface: http://localhost:5173  
+- API: http://localhost:4000/api/health  
+
+Live Server / build estático: [docs/frontend/03-acesso-live-server.md](frontend/03-acesso-live-server.md).
 
 ---
 
-## Conferência rápida
+## Referência: opção B (não usada)
 
-```bash
-curl https://SEU-SERVICO.onrender.com/api/health
-```
-
-Resposta esperada: JSON com `"product": "Splinter"` e `"status": "ok"` (ou equivalente do seu `/health`).
+Front no GitHub Pages + API separada exige `SPLINTER_API_URL`, CORS e dois deploys. O Splinter segue a **opção A** por simplicidade.

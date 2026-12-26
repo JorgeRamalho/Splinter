@@ -53,9 +53,12 @@ npm run dev:backend
 
 Depois: botão direito em **`index.html` na raiz** → **Open with Live Server**. Para publicar no GitHub Pages: `npm run build:pages` e commit dos arquivos estáticos na raiz. Detalhes em [docs/frontend/03-acesso-live-server.md](docs/frontend/03-acesso-live-server.md).
 
-### Produção (app completo online)
+### Produção (opção A — Render)
 
-Deploy recomendado: [Render Blueprint](docs/deploy-producao.md) (`render.yaml` na raiz) — API + interface no mesmo domínio. Para GitHub Pages com API separada, configure a variável `SPLINTER_API_URL` no GitHub Actions (ver [docs/deploy-producao.md](docs/deploy-producao.md)).
+1. [Blueprint no Render](docs/deploy-producao.md) a partir do `render.yaml` — **URL oficial** do app (front + API).
+2. Opcional: variável `SPLINTER_APP_URL` no GitHub Actions para o Pages redirecionar `jorgeramalho.github.io/Splinter/` para o Render.
+
+Teste local do build de produção: `npm run build:render` e `npm start --prefix backend` → http://localhost:4000
 
 ## Testes de autenticidade
 

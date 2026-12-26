@@ -15,7 +15,5 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: CORS_ORIGINS
-        value: https://jorgeramalho.github.io
       - key: SITE_DIR
         value: /opt/render/project/src/site
