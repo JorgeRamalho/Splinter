@@ -53,6 +53,10 @@ npm run dev:backend
 
 Depois: botão direito em **`index.html` na raiz** → **Open with Live Server**. Para publicar no GitHub Pages: `npm run build:pages` e commit dos arquivos estáticos na raiz. Detalhes em [docs/frontend/03-acesso-live-server.md](docs/frontend/03-acesso-live-server.md).
 
+### Produção (app completo online)
+
+Deploy recomendado: [Render Blueprint](docs/deploy-producao.md) (`render.yaml` na raiz) — API + interface no mesmo domínio. Para GitHub Pages com API separada, configure a variável `SPLINTER_API_URL` no GitHub Actions (ver [docs/deploy-producao.md](docs/deploy-producao.md)).
+
 ## Testes de autenticidade
 
 Com os dois servidores no ar:

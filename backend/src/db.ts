@@ -3,8 +3,10 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { StoreData, StudentRecord } from "./types.js";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const dataDir = join(__dirname, "..", "data");
+const moduleDir = dirname(fileURLToPath(import.meta.url));
+const dataDir =
+  process.env.DATA_DIR?.trim() ||
+  join(moduleDir, "..", "data");
 const storePath = join(dataDir, "store.json");
 
 function emptyStore(): StoreData {

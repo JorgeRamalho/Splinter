@@ -1,0 +1,21 @@
+# Blueprint Render: app completo (API + front estático) em um único serviço.
+# Conecte em https://dashboard.render.com → New → Blueprint → repo Splinter.
+services:
+  - type: web
+    name: splinter
+    runtime: node
+    plan: free
+    buildCommand: >-
+      npm ci --prefix backend &&
+      npm run build --prefix backend &&
+      npm ci --prefix frontend &&
+      VITE_BASE=/ VITE_API_ROOT= node scripts/publish-static.mjs
+    startCommand: npm start --prefix backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGINS
+        value: https://jorgeramalho.github.io
+      - key: SITE_DIR
+        value: /opt/render/project/src/site
