@@ -6,7 +6,7 @@ import type { StoreData, StudentRecord } from "./types.js";
 const moduleDir = dirname(fileURLToPath(import.meta.url));
 const dataDir =
   process.env.DATA_DIR?.trim() ||
-  join(moduleDir, "..", "data");
+  (process.env.VERCEL ? join("/tmp", "splinter-data") : join(moduleDir, "..", "data"));
 const storePath = join(dataDir, "store.json");
 
 function emptyStore(): StoreData {

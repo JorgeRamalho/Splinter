@@ -1,13 +1,30 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = resolve(root, "_pages");
-const appUrl = process.env.SPLINTER_APP_URL?.trim().replace(/\/$/, "");
+
+function resolveAppUrl() {
+  const fromEnv = process.env.SPLINTER_APP_URL?.trim().replace(/\/$/, "");
+  if (fromEnv) return fromEnv;
+
+  const configPath = resolve(root, "config", "production-app-url.txt");
+  if (existsSync(configPath)) {
+    const line = readFileSync(configPath, "utf8")
+      .split("\n")
+      .map((l) => l.trim())
+      .find((l) => l.startsWith("https://"));
+    if (line) return line.replace(/\/$/, "");
+  }
+
+  return "";
+}
+
+const appUrl = resolveAppUrl();
 
 if (!appUrl) {
-  console.error("Defina SPLINTER_APP_URL (URL do app no Render, sem barra final).");
+  console.error("Defina SPLINTER_APP_URL ou config/production-app-url.txt");
   process.exit(1);
 }
 

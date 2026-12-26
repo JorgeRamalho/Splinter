@@ -7,7 +7,8 @@ import { mountStaticSite, resolveSiteDir } from "./site.js";
 
 const app = express();
 const port = Number(process.env.PORT ?? 4000);
-const siteDir = resolveSiteDir();
+const isVercel = Boolean(process.env.VERCEL);
+const siteDir = !isVercel ? resolveSiteDir() : undefined;
 
 app.use(cors(corsOptionsFromEnv()));
 app.use(express.json());
@@ -29,6 +30,10 @@ if (siteDir) {
   console.log(`Servindo interface estática em ${siteDir}`);
 }
 
-app.listen(port, () => {
-  console.log(`Splinter API em http://localhost:${port}`);
-});
+export default app;
+
+if (!isVercel) {
+  app.listen(port, () => {
+    console.log(`Splinter API em http://localhost:${port}`);
+  });
+}

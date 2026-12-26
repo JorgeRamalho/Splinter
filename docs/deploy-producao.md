@@ -1,67 +1,57 @@
 # Splinter em produção (opção A)
 
-O projeto usa **app completo no Render**: interface + API no **mesmo domínio** (`VITE_BASE=/`, sem CORS).
+**URL oficial:** hospedagem na **Vercel** (front + API no mesmo domínio). O **Render** (`render.yaml`) permanece opcional.
 
-O **GitHub Pages** (`jorgeramalho.github.io/Splinter/`) só **redireciona** para o Render, para quem abrir o link antigo do repositório.
+O **GitHub Pages** redireciona para a URL em `config/production-app-url.txt` (ou variável `SPLINTER_APP_URL`).
 
 ---
 
-## 1. Deploy no Render (URL oficial)
+## 1. Deploy na Vercel (recomendado)
 
-1. Acesse [Render → New Blueprint](https://dashboard.render.com/blueprint/new).
-2. Conecte **JorgeRamalho/Splinter**, branch `main`.
-3. Confirme o serviço **splinter** do `render.yaml` e clique em **Apply**.
-4. Aguarde o build terminar e anote a URL (ex.: `https://splinter.onrender.com`).
+O repositório inclui `vercel.json` com **Vercel Services** (Beta):
+
+| Serviço | Pasta | Função |
+| --- | --- | --- |
+| `web` | `frontend/` | Build Vite → `site/` (`VITE_BASE=/`) |
+| `api` | `backend/` | Express em `/api/*` |
+
+1. [Vercel Dashboard](https://vercel.com/new) → importar **JorgeRamalho/Splinter** (ou o projeto já vinculado ao time).
+2. Confirmar que detecta o `vercel.json` na raiz e fazer o deploy da branch `main`.
+3. Anote a URL de produção (ex.: `https://splinter-xxx.vercel.app`).
+4. Atualize `config/production-app-url.txt` com essa URL (linha começando com `https://`) e dê push — o GitHub Pages passará a redirecionar.
 
 Teste:
 
 ```bash
-curl https://SUA-URL.onrender.com/api/health
+curl https://SUA-URL.vercel.app/api/health
 ```
 
-Abra no navegador a mesma URL — deve carregar a landing do Splinter.
+**Dados:** na Vercel o `store.json` usa `/tmp` (efêmero entre invocações frias; adequado para demo).
 
-**Plano free:** após inatividade o serviço “dorme”; a primeira visita pode levar ~1 minuto. Os dados em `store.json` podem ser perdidos em um novo deploy (sem disco persistente).
+---
 
-### Build local igual ao Render
+## 2. Render (alternativa)
+
+1. [Blueprint Render](https://dashboard.render.com/blueprint/new) + `render.yaml`.
+2. Use a URL do Render em `config/production-app-url.txt`.
+
+> O hostname `splinter.onrender.com` pode estar **suspenso** em outra conta; escolha outro nome de serviço no blueprint.
+
+---
+
+## Build local igual à produção (Vercel / Render unificado)
 
 ```bash
 npm run build:render
 npm start --prefix backend
 ```
 
-App em http://localhost:4000 (API + front).
+→ http://localhost:4000 (front + API).
+
+Desenvolvimento com hot reload: `npm run dev:frontend` + `npm run dev:backend`.
 
 ---
 
-## 2. Redirecionamento no GitHub Pages (opcional)
+## GitHub Pages
 
-Depois que o Render estiver no ar:
-
-1. GitHub → **Splinter** → **Settings** → **Secrets and variables** → **Actions** → **Variables**.
-2. Crie **`SPLINTER_APP_URL`** = URL do Render (sem `/` no final).
-3. Rode **Actions → Deploy GitHub Pages** (ou dê push na `main`).
-
-Quem acessar `https://jorgeramalho.github.io/Splinter/` será enviado ao app no Render.
-
-Enquanto `SPLINTER_APP_URL` não existir, o Pages mostra uma página curta com estes passos.
-
----
-
-## Desenvolvimento local
-
-```bash
-npm run dev:backend
-npm run dev:frontend
-```
-
-- Interface: http://localhost:5173  
-- API: http://localhost:4000/api/health  
-
-Live Server / build estático: [docs/frontend/03-acesso-live-server.md](frontend/03-acesso-live-server.md).
-
----
-
-## Referência: opção B (não usada)
-
-Front no GitHub Pages + API separada exige `SPLINTER_API_URL`, CORS e dois deploys. O Splinter segue a **opção A** por simplicidade.
+Após preencher `config/production-app-url.txt`, cada push na `main` atualiza o redirect em `jorgeramalho.github.io/Splinter/`.

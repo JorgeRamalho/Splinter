@@ -20,13 +20,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Redirect para o app no Render (opção A)
+      - name: Redirect para o app em produção (opção A)
         run: |
-          if [ -n "${{ vars.SPLINTER_APP_URL }}" ]; then
-            node scripts/build-github-redirect.mjs
-          else
-            node scripts/build-github-pages-pointer.mjs
+          if node scripts/build-github-redirect.mjs 2>/dev/null; then
+            exit 0
           fi
+          node scripts/build-github-pages-pointer.mjs
         env:
           SPLINTER_APP_URL: ${{ vars.SPLINTER_APP_URL }}
 
