@@ -13,3 +13,4 @@ splinter-*.png
 .playwright-mcp/
 coverage/
 .vite/
+.vercel
