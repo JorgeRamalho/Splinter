@@ -8,7 +8,8 @@
     },
     "api": {
       "root": "backend",
-      "buildCommand": "npm run build"
+      "buildCommand": "npm run build",
+      "entrypoint": "src/index.ts"
     }
   },
   "rewrites": [
