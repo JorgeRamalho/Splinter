@@ -1,2 +1,2 @@
-# URL oficial do app (Vercel). Sem barra no final. Atualize após o primeiro deploy.
-# https://splinter.vercel.app
+# URL oficial do app (Vercel). Sem barra no final.
+https://splinter-ashen.vercel.app

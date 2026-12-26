@@ -53,10 +53,11 @@ npm run dev:backend
 
 Depois: botão direito em **`index.html` na raiz** → **Open with Live Server**. Para publicar no GitHub Pages: `npm run build:pages` e commit dos arquivos estáticos na raiz. Detalhes em [docs/frontend/03-acesso-live-server.md](docs/frontend/03-acesso-live-server.md).
 
-### Produção (opção A — Render)
+### Produção (opção A — Vercel)
 
-1. [Blueprint no Render](docs/deploy-producao.md) a partir do `render.yaml` — **URL oficial** do app (front + API).
-2. Opcional: variável `SPLINTER_APP_URL` no GitHub Actions para o Pages redirecionar `jorgeramalho.github.io/Splinter/` para o Render.
+**App online:** [https://splinter-ashen.vercel.app](https://splinter-ashen.vercel.app) (front + API).
+
+O GitHub Pages redireciona para essa URL. Detalhes em [docs/deploy-producao.md](docs/deploy-producao.md).
 
 Teste local do build de produção: `npm run build:render` e `npm start --prefix backend` → http://localhost:4000
 
