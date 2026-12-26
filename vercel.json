@@ -3,8 +3,8 @@
   "services": {
     "web": {
       "root": "frontend",
-      "buildCommand": "VITE_BASE=/ VITE_API_ROOT= npm run build && cp ../site/index.html ../site/404.html",
-      "outputDirectory": "../site"
+      "buildCommand": "VITE_BASE=/ VITE_API_ROOT= npm run build -- --outDir dist && cp dist/index.html dist/404.html",
+      "outputDirectory": "dist"
     },
     "api": {
       "root": "backend",
