@@ -58,14 +58,26 @@
     <script>
       (function () {
         var target = "index.html";
-        fetch(target, { method: "HEAD" })
+        var redirectStub =
+          /splinter-ashen\.vercel\.app|location\.replace\s*\(\s*app\s*\+/i;
+
+        fetch(target)
           .then(function (response) {
-            if (response.ok) {
-              window.location.replace(target);
-            } else {
+            if (!response.ok) throw new Error("missing");
+            return response.text();
+          })
+          .then(function (html) {
+            if (redirectStub.test(html)) {
               document.getElementById("status").textContent =
-                "Ainda não há build. Rode npm run build:site e abra index.html na raiz.";
+                "O index.html na raiz está redirecionando para produção. Rode npm run build:site e abra index.html de novo.";
+              return;
             }
+            if (html.indexOf('id="root"') === -1) {
+              document.getElementById("status").textContent =
+                "index.html inválido para uso local. Rode npm run build:site.";
+              return;
+            }
+            window.location.replace(target);
           })
           .catch(function () {
             document.getElementById("status").textContent =

@@ -26,7 +26,7 @@ export function ProgressPage() {
       <div className="stack">
         {progress.competencies.map((competency) => (
           <article className="card" key={competency.id}>
-            <div className="row" style={{ justifyContent: "space-between" }}>
+            <div className="row row-between">
               <strong>{competency.title}</strong>
               <span>{competency.mastery}%</span>
             </div>

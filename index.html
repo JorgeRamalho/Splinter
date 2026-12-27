@@ -2,19 +2,23 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Splinter — redirecionando</title>
-    <meta http-equiv="refresh" content="0;url=https://splinter-ashen.vercel.app/" />
-    <script>
-      (function () {
-        var app = "https://splinter-ashen.vercel.app";
-        var rest = location.pathname.replace(/^\/Splinter\/?/i, "/") || "/";
-        if (rest.charAt(0) !== "/") rest = "/" + rest;
-        location.replace(app + rest + location.search + location.hash);
-      })();
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Splinter — mentor acadêmico inteligente</title>
+    <meta
+      name="description"
+      content="Splinter acompanha o estudante com diagnóstico, plano, ensino, correção e evolução."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-7GNtiDil.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BeVLB37e.css">
   </head>
   <body>
-    <p>O Splinter está em <a href="https://splinter-ashen.vercel.app/">splinter-ashen.vercel.app</a>.</p>
+    <div id="root"></div>
   </body>
 </html>

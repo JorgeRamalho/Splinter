@@ -42,7 +42,7 @@ export function OnboardingPage() {
 
   return (
     <div className="page">
-      <div className="app-top" style={{ paddingLeft: 0, paddingRight: 0 }}>
+      <div className="app-top page-header">
         <Link to="/">
           <Brand />
         </Link>
